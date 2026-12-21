@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Runs one config per model, in order, on a remote LM Studio host.
 # Usage: PRISM_LMS_HOST=<ip> scripts/run_supplement.sh <pilot|run> <config>...
+# Setup once: mkdir -p artifacts/lms && cp scripts/load_separate_slots.mjs artifacts/lms/load.mjs &&
+#   (cd artifacts/lms && npm install @lmstudio/sdk)
 # Each config is named <anything>-<model key>.yaml; results go to artifacts/supp.db.
 set -uo pipefail
 : "${PRISM_LMS_HOST:?set PRISM_LMS_HOST to the Windows Tailscale address}"
@@ -17,8 +19,7 @@ for config in "$@"; do
     done
     [[ -n "$model" ]] || { echo "$name: unknown model" >&2; exit 64; }
     lms unload --all >/dev/null 2>&1
-    if ! lms load "$model" -c "${PRISM_CONTEXT:-20480}" --parallel "${PRISM_PARALLEL:-2}" --gpu max -y \
-        >"artifacts/supp/$name.log" 2>&1 </dev/null; then
+    if ! node artifacts/lms/load.mjs "$PRISM_LMS_HOST" "$model" >"artifacts/supp/$name.log" 2>&1 </dev/null; then
         echo "$name load failed"; continue
     fi
     lms ps >>"artifacts/supp/$name.log" 2>&1

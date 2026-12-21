@@ -91,3 +91,10 @@ easy for E4B, and (b) the length limit, not reasoning, caused most failures. Cha
 - Reported: accuracy per language with intervals, the paired differences without confirmatory p-values, the share
   of proper FINAL lines, and answers in the wrong language. With one repeat, no consistency measure.
 - The main run had finished, and its language results had been computed, when this section was written.
+
+### Change during the supplement, 2026-12-22 00:05, for speed only
+
+Qwen3 slowed from about 40 to 13 tokens/s per answer once the KV cache shared by the two slots filled up. The run
+was paused after 80 of its 150 answers and resumed with one separate cache per slot (10,240 tokens each, still
+enough for a prompt plus 8,192 output tokens). Prompts, sampling and scoring did not change. The other three
+models use separate caches from their first answer. No accuracy figure was looked at before the change.

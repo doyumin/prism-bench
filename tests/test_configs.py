@@ -63,7 +63,6 @@ def test_pilot_config_values() -> None:
     assert config.sampling.extra_body == {"reasoning_effort": "high"}
     assert config.sampling.temperature == 0.4
     assert config.sampling.max_tokens == 4096
-    assert config.sampling.extra_body == {}  # reasoning mode is an open decision
     assert config.sampling.top_p is None
     assert config.sampling.top_k is None
     assert config.repeats == 1

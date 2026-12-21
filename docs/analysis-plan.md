@@ -44,3 +44,19 @@ Calibration answers are never merged with main-run answers.
 Consequences to report: absolute accuracy after step 3 is not an estimate for reasoning tasks in general,
 items were tuned on one of the tested models, and dropping items without a difference can make
 language gaps larger in size than in the full set, though not favour a particular language.
+
+### Amendment, 2026-12-21, after the calibration run and before any new item or main run
+
+Calibration (E4B, 50 items x 3 languages, 150 trials, max_tokens 4096): 133 correct. Of the other 17,
+11 were cut off by max_tokens, 4 lacked a usable FINAL line and 2 were wrong. So (a) the items are too
+easy for E4B, and (b) the length limit, not reasoning, caused most failures. Changes:
+
+1. max_tokens becomes 8192 and the context length 16384, for every model.
+2. 30 harder candidates (6 per category) are drafted. They, and the existing items that were not correct
+   in all three languages, are run once per language on E4B with the new limit.
+3. The final set has the same number of items per category: 10, or 8 if the overnight time or the review
+   does not allow 10. Within a category, approved items are taken in this order: first those not correct
+   in all three languages, then the rest; ties by SHA-256 of the item id, lowest first.
+   For this step only, a right answer without the FINAL line counts as correct.
+4. Steps 1, 4 and 5 above still apply: human approval is required, all-wrong items are checked by hand,
+   and the direction of a language difference is never looked at.

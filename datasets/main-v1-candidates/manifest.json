@@ -1,0 +1,14 @@
+{
+  "name": "prism-main-v1-candidates",
+  "version": "0.2.2-draft",
+  "items_file": "items.jsonl",
+  "sha256": "6113e8404265e11eb6893b787faa3d27a8b71b57e45a5ddec95c186b96e317de",
+  "synthetic": false,
+  "languages": [
+    "ko",
+    "en",
+    "ja"
+  ],
+  "item_count": 30,
+  "description": "DRAFT CANDIDATES. 30 harder original reasoning items (6 each: math, logic, linguistic, spatial, commonsense) in Korean, English and Japanese, drafted by an AI assistant to replace the easy ceiling items of prism-main-v1. No item has been reviewed by a human or run on a model; the stage 'main' refuses it until every item and translation is reviewed."
+}

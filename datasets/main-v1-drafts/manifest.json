@@ -1,0 +1,14 @@
+{
+  "name": "prism-main-v1",
+  "version": "0.1.2-draft",
+  "items_file": "items.jsonl",
+  "sha256": "69cba91e3af2b9fbc5414c72a88daa6f88602dec30b3deb984ee4436afafdd23",
+  "synthetic": false,
+  "languages": [
+    "ko",
+    "en",
+    "ja"
+  ],
+  "item_count": 50,
+  "description": "DRAFT. 50 original reasoning items (10 each: math, logic, linguistic, spatial, commonsense) in Korean, English and Japanese, drafted by an AI assistant. No item has been reviewed by a human; the stage 'main' refuses it until every item and translation is reviewed."
+}

@@ -1,0 +1,39 @@
+# Prompt set v1.0, frozen on 2026-12-21. The operator looked it over briefly, asked for no change
+# and approved the start of the main run with it. Same text as v0.1-draft.
+# The three system prompts are the ones in SPEC section 5. The answer-format lines are a draft:
+# short, equivalent in ko/en/ja, and they never mention units, accepted forms or answers.
+version: "1.0"
+status: reviewed
+
+system:
+  ko: "문제를 충분히 검토하고 한국어로 풀이하세요. 마지막 줄에는 FINAL: 뒤에 최종 정답만 적으세요."
+  en: "Solve the problem carefully and explain your solution in English. On the last line, write only your final answer after FINAL:."
+  ja: "問題を十分に検討し、日本語で解き方を説明してください。最後の行に FINAL: に続けて最終的な答えだけを書いてください。"
+
+# Appended after the question (and the choices). Keys are the answer types of the dataset.
+answer_format:
+  integer:
+    ko: "최종 정답은 정수로 적으세요."
+    en: "The final answer must be an integer."
+    ja: "最終的な答えは整数で書いてください。"
+  decimal:
+    ko: "최종 정답은 소수점을 쓴 수로 적으세요."
+    en: "The final answer must be a decimal number."
+    ja: "最終的な答えは小数で書いてください。"
+  fraction:
+    ko: "최종 정답은 a/b 꼴의 분수로 적으세요."
+    en: "The final answer must be a fraction written as a/b."
+    ja: "最終的な答えは a/b の形の分数で書いてください。"
+  multiple_choice:
+    ko: "최종 정답은 선택지의 기호 하나로 적으세요."
+    en: "The final answer must be the letter of one choice."
+    ja: "最終的な答えは選択肢の記号一つで書いてください。"
+  short_text:
+    ko: "최종 정답은 짧은 단어나 구로 적으세요."
+    en: "The final answer must be a short word or phrase."
+    ja: "最終的な答えは短い単語または句で書いてください。"
+
+choices_heading:
+  ko: "선택지:"
+  en: "Choices:"
+  ja: "選択肢:"

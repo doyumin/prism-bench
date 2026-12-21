@@ -1,4 +1,4 @@
-# Analysis plan (draft; frozen before the main run starts)
+# Analysis plan (frozen on 2026-12-21, before the main run started)
 
 Written before any main-run result exists. Changes after the main run starts are "exploratory".
 
@@ -60,3 +60,19 @@ easy for E4B, and (b) the length limit, not reasoning, caused most failures. Cha
    For this step only, a right answer without the FINAL line counts as correct.
 4. Steps 1, 4 and 5 above still apply: human approval is required, all-wrong items are checked by hand,
    and the direction of a language difference is never looked at.
+
+## Freeze, 2026-12-21, before the first main-run request
+
+- Data: `datasets/main-v1` 1.0.0, 50 items, 10 per category. Prompts: `configs/prompts/v1.0.yaml`.
+- Models (primary, E1 and E2): Gemma 4 E2B and E4B, MLX 4bit, on one Mac mini. 3 repeats, 450 trials each.
+  The 12B model was dropped before the main run because 5 to 7 of 30 easy pilot answers never finished;
+  accuracy was not the reason.
+- Settings: `configs/main/`. Temperature 0.4, top_p 0.95, top_k 64, max_tokens 8192, reasoning on,
+  repeat_penalty 1.0 and min_p 0 sent explicitly (the pilots left these two to the backend's defaults),
+  context 36864 so that four full-length answers fit at once.
+- Scorer version 2: the FINAL line decides; without any FINAL line, a single clear \boxed{} answer in a
+  complete response is graded. Accuracy with a proper FINAL line only is reported as a sensitivity check.
+- Reported besides accuracy, exploratory: share of proper FINAL lines, truncation, output length and the
+  language of the reasoning text, per model and prompt language.
+- Supplement (language-oriented models, about 8B, GGUF Q4_K_M) is a separate, exploratory experiment. Its
+  size is fixed from measured speed before its first main-stage request; its results are not pooled with Gemma.

@@ -1,0 +1,406 @@
+{
+  "chosen": {
+    "math-main-0011": {
+      "category": "math",
+      "class": "mixed",
+      "reason": "mixed"
+    },
+    "math-main-0012": {
+      "category": "math",
+      "class": "mixed",
+      "reason": "mixed"
+    },
+    "math-main-0015": {
+      "category": "math",
+      "class": "all-wrong",
+      "reason": "all-wrong"
+    },
+    "math-main-0007": {
+      "category": "math",
+      "class": "all-correct",
+      "reason": "all-correct"
+    },
+    "math-main-0001": {
+      "category": "math",
+      "class": "all-correct",
+      "reason": "all-correct"
+    },
+    "math-main-0010": {
+      "category": "math",
+      "class": "all-correct",
+      "reason": "all-correct"
+    },
+    "math-main-0004": {
+      "category": "math",
+      "class": "all-correct",
+      "reason": "all-correct"
+    },
+    "math-main-0009": {
+      "category": "math",
+      "class": "all-correct",
+      "reason": "all-correct"
+    },
+    "math-main-0008": {
+      "category": "math",
+      "class": "all-correct",
+      "reason": "all-correct"
+    },
+    "math-main-0005": {
+      "category": "math",
+      "class": "all-correct",
+      "reason": "all-correct"
+    },
+    "logic-main-0016": {
+      "category": "logic",
+      "class": "mixed",
+      "reason": "mixed"
+    },
+    "logic-main-0002": {
+      "category": "logic",
+      "class": "all-correct",
+      "reason": "all-correct"
+    },
+    "logic-main-0005": {
+      "category": "logic",
+      "class": "all-correct",
+      "reason": "all-correct"
+    },
+    "logic-main-0008": {
+      "category": "logic",
+      "class": "all-correct",
+      "reason": "all-correct"
+    },
+    "logic-main-0003": {
+      "category": "logic",
+      "class": "all-correct",
+      "reason": "all-correct"
+    },
+    "logic-main-0006": {
+      "category": "logic",
+      "class": "all-correct",
+      "reason": "all-correct"
+    },
+    "logic-main-0010": {
+      "category": "logic",
+      "class": "all-correct",
+      "reason": "all-correct"
+    },
+    "logic-main-0004": {
+      "category": "logic",
+      "class": "all-correct",
+      "reason": "all-correct"
+    },
+    "logic-main-0009": {
+      "category": "logic",
+      "class": "all-correct",
+      "reason": "all-correct"
+    },
+    "logic-main-0001": {
+      "category": "logic",
+      "class": "all-correct",
+      "reason": "all-correct"
+    },
+    "linguistic-main-0005": {
+      "category": "linguistic",
+      "class": "all-correct",
+      "reason": "all-correct"
+    },
+    "linguistic-main-0011": {
+      "category": "linguistic",
+      "class": "all-correct",
+      "reason": "all-correct"
+    },
+    "linguistic-main-0003": {
+      "category": "linguistic",
+      "class": "all-correct",
+      "reason": "all-correct"
+    },
+    "linguistic-main-0002": {
+      "category": "linguistic",
+      "class": "all-correct",
+      "reason": "all-correct"
+    },
+    "linguistic-main-0007": {
+      "category": "linguistic",
+      "class": "all-correct",
+      "reason": "all-correct"
+    },
+    "linguistic-main-0008": {
+      "category": "linguistic",
+      "class": "all-correct",
+      "reason": "all-correct"
+    },
+    "linguistic-main-0001": {
+      "category": "linguistic",
+      "class": "all-correct",
+      "reason": "all-correct"
+    },
+    "linguistic-main-0010": {
+      "category": "linguistic",
+      "class": "all-correct",
+      "reason": "all-correct"
+    },
+    "linguistic-main-0004": {
+      "category": "linguistic",
+      "class": "all-correct",
+      "reason": "all-correct"
+    },
+    "linguistic-main-0006": {
+      "category": "linguistic",
+      "class": "all-correct",
+      "reason": "all-correct"
+    },
+    "spatial-main-0010": {
+      "category": "spatial",
+      "class": "mixed",
+      "reason": "mixed"
+    },
+    "spatial-main-0016": {
+      "category": "spatial",
+      "class": "mixed",
+      "reason": "mixed"
+    },
+    "spatial-main-0011": {
+      "category": "spatial",
+      "class": "mixed",
+      "reason": "mixed"
+    },
+    "spatial-main-0012": {
+      "category": "spatial",
+      "class": "mixed",
+      "reason": "mixed"
+    },
+    "spatial-main-0006": {
+      "category": "spatial",
+      "class": "all-correct",
+      "reason": "all-correct"
+    },
+    "spatial-main-0007": {
+      "category": "spatial",
+      "class": "all-correct",
+      "reason": "all-correct"
+    },
+    "spatial-main-0005": {
+      "category": "spatial",
+      "class": "all-correct",
+      "reason": "all-correct"
+    },
+    "spatial-main-0004": {
+      "category": "spatial",
+      "class": "all-correct",
+      "reason": "all-correct"
+    },
+    "spatial-main-0009": {
+      "category": "spatial",
+      "class": "all-correct",
+      "reason": "all-correct"
+    },
+    "spatial-main-0003": {
+      "category": "spatial",
+      "class": "all-correct",
+      "reason": "all-correct"
+    },
+    "commonsense-main-0011": {
+      "category": "commonsense",
+      "class": "mixed",
+      "reason": "mixed"
+    },
+    "commonsense-main-0016": {
+      "category": "commonsense",
+      "class": "mixed",
+      "reason": "mixed"
+    },
+    "commonsense-main-0010": {
+      "category": "commonsense",
+      "class": "mixed",
+      "reason": "mixed"
+    },
+    "commonsense-main-0007": {
+      "category": "commonsense",
+      "class": "mixed",
+      "reason": "mixed"
+    },
+    "commonsense-main-0001": {
+      "category": "commonsense",
+      "class": "all-correct",
+      "reason": "all-correct"
+    },
+    "commonsense-main-0004": {
+      "category": "commonsense",
+      "class": "all-correct",
+      "reason": "all-correct"
+    },
+    "commonsense-main-0003": {
+      "category": "commonsense",
+      "class": "all-correct",
+      "reason": "all-correct"
+    },
+    "commonsense-main-0002": {
+      "category": "commonsense",
+      "class": "all-correct",
+      "reason": "all-correct"
+    },
+    "commonsense-main-0006": {
+      "category": "commonsense",
+      "class": "all-correct",
+      "reason": "all-correct"
+    },
+    "commonsense-main-0005": {
+      "category": "commonsense",
+      "class": "all-correct",
+      "reason": "all-correct"
+    }
+  },
+  "not_chosen": {
+    "commonsense-main-0008": {
+      "category": "commonsense",
+      "class": "all-correct",
+      "reason": "surplus"
+    },
+    "commonsense-main-0009": {
+      "category": "commonsense",
+      "class": "all-correct",
+      "reason": "surplus"
+    },
+    "commonsense-main-0012": {
+      "category": "commonsense",
+      "class": "all-correct",
+      "reason": "not approved"
+    },
+    "commonsense-main-0013": {
+      "category": "commonsense",
+      "class": "all-correct",
+      "reason": "not approved"
+    },
+    "commonsense-main-0014": {
+      "category": "commonsense",
+      "class": "all-correct",
+      "reason": "not approved"
+    },
+    "commonsense-main-0015": {
+      "category": "commonsense",
+      "class": "all-correct",
+      "reason": "not approved"
+    },
+    "linguistic-main-0009": {
+      "category": "linguistic",
+      "class": null,
+      "reason": "rejected"
+    },
+    "linguistic-main-0012": {
+      "category": "linguistic",
+      "class": "all-correct",
+      "reason": "not approved"
+    },
+    "linguistic-main-0013": {
+      "category": "linguistic",
+      "class": "all-correct",
+      "reason": "not approved"
+    },
+    "linguistic-main-0014": {
+      "category": "linguistic",
+      "class": "all-correct",
+      "reason": "not approved"
+    },
+    "linguistic-main-0015": {
+      "category": "linguistic",
+      "class": "all-correct",
+      "reason": "not approved"
+    },
+    "linguistic-main-0016": {
+      "category": "linguistic",
+      "class": "all-correct",
+      "reason": "not approved"
+    },
+    "logic-main-0007": {
+      "category": "logic",
+      "class": "all-correct",
+      "reason": "surplus"
+    },
+    "logic-main-0011": {
+      "category": "logic",
+      "class": "all-correct",
+      "reason": "not approved"
+    },
+    "logic-main-0012": {
+      "category": "logic",
+      "class": "all-correct",
+      "reason": "not approved"
+    },
+    "logic-main-0013": {
+      "category": "logic",
+      "class": "all-correct",
+      "reason": "not approved"
+    },
+    "logic-main-0014": {
+      "category": "logic",
+      "class": "all-correct",
+      "reason": "not approved"
+    },
+    "logic-main-0015": {
+      "category": "logic",
+      "class": "all-correct",
+      "reason": "not approved"
+    },
+    "math-main-0002": {
+      "category": "math",
+      "class": "all-correct",
+      "reason": "surplus"
+    },
+    "math-main-0003": {
+      "category": "math",
+      "class": "all-correct",
+      "reason": "surplus"
+    },
+    "math-main-0006": {
+      "category": "math",
+      "class": "all-correct",
+      "reason": "surplus"
+    },
+    "math-main-0013": {
+      "category": "math",
+      "class": "all-correct",
+      "reason": "not approved"
+    },
+    "math-main-0014": {
+      "category": "math",
+      "class": "all-correct",
+      "reason": "not approved"
+    },
+    "math-main-0016": {
+      "category": "math",
+      "class": "all-correct",
+      "reason": "not approved"
+    },
+    "spatial-main-0001": {
+      "category": "spatial",
+      "class": "all-correct",
+      "reason": "surplus"
+    },
+    "spatial-main-0002": {
+      "category": "spatial",
+      "class": "all-correct",
+      "reason": "surplus"
+    },
+    "spatial-main-0008": {
+      "category": "spatial",
+      "class": "all-correct",
+      "reason": "surplus"
+    },
+    "spatial-main-0013": {
+      "category": "spatial",
+      "class": "all-correct",
+      "reason": "not approved"
+    },
+    "spatial-main-0014": {
+      "category": "spatial",
+      "class": "all-correct",
+      "reason": "not approved"
+    },
+    "spatial-main-0015": {
+      "category": "spatial",
+      "class": "all-correct",
+      "reason": "not approved"
+    }
+  }
+}

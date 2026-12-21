@@ -1,0 +1,14 @@
+{
+  "name": "prism-main-v1",
+  "version": "1.0.0",
+  "items_file": "items.jsonl",
+  "sha256": "37693a5d3232249cdebaf27aac508aba2c1a617be110bdc34076d36ca2b8aa37",
+  "synthetic": false,
+  "languages": [
+    "ko",
+    "en",
+    "ja"
+  ],
+  "item_count": 50,
+  "description": "Original AI-drafted multilingual reasoning items reviewed by the project operator. Ten items per category, selected using Gemma 4 E4B calibration classes."
+}

@@ -1,0 +1,37 @@
+name: main-gemma-4-e2b
+stage: main
+dataset: ../../datasets/main-v1/manifest.json
+prompts: ../../configs/prompts/v1.0.yaml
+provider:
+  kind: openai_compatible
+  flavor: lmstudio
+  base_url: http://127.0.0.1:1234
+models:
+  - id: google/gemma-4-e2b
+    family: gemma-4
+    total_parameters: 5100000000
+    license: Apache-2.0
+    documentation:
+      - https://gemma.ai/models/gemma-4/model-card/
+    notes: "2.3B effective parameters. The total includes per-layer embeddings."
+    expected_environment:
+      quantization: 4bit
+      format: mlx
+      context_length: 36864
+      parallel: 4
+languages: [ko, en, ja]
+repeats: 3
+run_seed: 20261221
+scheduler_seed: 20261222
+sampling:
+  temperature: 0.4
+  top_p: 0.95
+  top_k: 64
+  max_tokens: 8192
+  repeat_penalty: 1.0        # explicit: LM Studio otherwise applies its own default (1.1 for llama.cpp)
+  extra_body:
+    reasoning_effort: high
+    min_p: 0                 # explicit, same reason
+execution:
+  concurrency: 4
+  request_timeout_s: 1800

@@ -26,3 +26,5 @@ checked through their behaviour. Sol was not used as a reviewer.
 | Drafting | Claude Sonnet 5.5 | Draft study items and translations, for human review |
 | Lead | Claude Opus 5.5 | Analysis plan, code review of the statistics |
 | Item pre-check | GPT-6.2 Sol | At the operator's request: solved the 50 drafts blind (all matched the keys), marked what a human should look at. The lead applied 8 wording fixes. This is not a human review |
+| Drafting | Claude Sonnet 5.5 | 30 harder candidate items after the first calibration showed a ceiling |
+| Item pre-check | GPT-6.2 Sol | Same blind check on the 30 candidates; 8 items reworded. Blind answers differed from the key on two items: one real ambiguity, one slip by the checker |

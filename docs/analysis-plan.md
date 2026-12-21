@@ -23,3 +23,24 @@ Written before any main-run result exists. Changes after the main run starts are
 - **E2:** difference in each pairwise language gap between model sizes of one family, on the same items.
 - **Not claimed:** causes, equality from a non-significant result, separate input- and
   output-language effects, or generalisation to other models or languages.
+
+## Item selection (written before the calibration run, 2026-12-21)
+
+The 50 drafted items (10 per category) are run once per language on Gemma 4 E4B with stage `pilot`.
+Calibration answers are never merged with main-run answers.
+
+1. An item the human reviewer rejects, or whose translation cannot be fixed and approved, is removed.
+2. The target is the same number of items in every category: 8, or fewer if a category has fewer left.
+   If the measured speed allows the full set before the deadline, every approved item is kept, step 3
+   is skipped, and categories may differ in size (each still has equal weight).
+3. If a category has too many items, remove in this order until the target is met:
+   a. items answered correctly in all three languages (they cannot show a difference);
+   b. items answered incorrectly in all three languages;
+   c. the rest. Within each step, order by SHA-256 of the item id, lowest first.
+4. The direction of any language difference is never used. All-correct and all-wrong are the only
+   accuracy facts looked at.
+5. An all-wrong item is checked by hand for a faulty question or key. A fixed item needs a new review.
+
+Consequences to report: absolute accuracy after step 3 is not an estimate for reasoning tasks in general,
+items were tuned on one of the tested models, and dropping items without a difference can make
+language gaps larger in size than in the full set, though not favour a particular language.

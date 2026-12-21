@@ -19,6 +19,7 @@ import yaml
 
 from prism.cli import Progress, main
 from prism.runner.manifest import create_run
+from prism.scoring.graders import SCORER_VERSION
 from prism.storage import Storage
 from prism.types import RunStatus, TrialState
 
@@ -458,7 +459,7 @@ def test_rescore_appends_grades_and_never_alters_old_ones(
     first = cli("rescore", "--run", run_id)
     assert "Rescored 0 trial(s)" in first.out
     old = query(db, "SELECT id, scorer_version, correctness FROM grades ORDER BY id")
-    assert len(old) == 12 and {row[1] for row in old} == {"1"}
+    assert len(old) == 12 and {row[1] for row in old} == {SCORER_VERSION}
     monkeypatch.setattr("prism.scoring.graders.SCORER_VERSION", "99")
     second = cli("rescore", "--run", run_id)
     assert second.code == 0 and "Rescored 12 trial(s) with scorer version 99" in second.out

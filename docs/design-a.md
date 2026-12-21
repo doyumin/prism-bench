@@ -68,15 +68,19 @@ description`. A hash or count mismatch is an error. An item and its manifest mus
 
 Parsing: drop everything up to the last `</think>`; an unclosed `<think>` leaves no answer. NFKC on a
 copy. Marker `FINAL` + `:` (also full-width), case-insensitive, optional markdown/LaTeX decoration.
-Use the LAST marker. A marker is only valid at the start of a line (after decoration).
-The status reported is the first that applies: missing, malformed, multiple_markers, not_last_line,
-decorated, ok.
+Use the last marker at the start of a line, allowing decoration. In scorer version 2, a marker
+with a blank value can take the next nonempty line (`next_line`) unless generation was truncated.
+If a complete response has no marker, try the last balanced `\boxed{…}` in visible text
+(`boxed_fallback`). Clean simple LaTeX wrappers and spacing, and send joint or ambiguous boxed
+answers for review. A boxed choice needs a standalone label or a delimited label with matching
+option text. Existing marker formats retain `missing`, `malformed`, `multiple_markers`,
+`not_last_line`, `decorated` and `ok`. Only `ok` qualifies for strict format accuracy.
 
 Decision table:
 
 | Situation | correctness | review |
 |---|---|---|
-| Marker missing, or value empty | unresolved | yes |
+| No usable marker or box value | unresolved | yes |
 | Numeric value parses | compare exactly (or within tolerance) | no |
 | Numeric value with an accepted unit (any language) | compare | no |
 | Numeric answer with unknown unit or text, or several numbers | unresolved | yes |

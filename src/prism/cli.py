@@ -511,6 +511,7 @@ def compute_summary(storage: Storage, run_id: str) -> JsonDict:
     language: Counter[str] = Counter()
     generation: Counter[str] = Counter()
     ungraded = open_for_review = stale_reviews = reviewed = 0
+    strict_format_correct = 0
     for trial in completed:
         grade = trial["grade"]
         resolution = resolve_final(trial)
@@ -520,6 +521,9 @@ def compute_summary(storage: Storage, run_id: str) -> JsonDict:
             ungraded += 1
             continue
         final[str(resolution.final)] += 1
+        strict_format_correct += (
+            resolution.final == Correctness.CORRECT and grade["format_status"] == "ok"
+        )
         auto[str(grade["correctness"])] += 1
         fmt[str(grade["format_status"])] += 1
         language[str(grade["language_status"])] += 1
@@ -535,6 +539,7 @@ def compute_summary(storage: Storage, run_id: str) -> JsonDict:
         "final": final,
         "auto": auto,
         "format": fmt,
+        "strict_format_correct": strict_format_correct,
         "language": language,
         "generation": generation,
         "ungraded": ungraded,
@@ -560,6 +565,8 @@ def summary_lines(summary: JsonDict) -> list[str]:
         " unresolved and ungraded count as failures)",
         f"among resolved only: {correct} correct of {correct + incorrect}"
         f" (excludes {unresolved} unresolved)",
+        f"strict format: {summary['strict_format_correct']} correct with format ok"
+        f" of {completed} completed trials",
         f"final correctness: {_count_text(final, ['correct', 'incorrect', 'unresolved'])}"
         "   automatic grade: "
         + _count_text(summary["auto"], ["correct", "incorrect", "unresolved"]),

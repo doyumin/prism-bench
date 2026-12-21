@@ -58,6 +58,8 @@ class FormatStatus(StrEnum):
     DECORATED = "decorated"  # marker found but wrapped in markdown/LaTeX or a variant spelling
     NOT_LAST_LINE = "not_last_line"
     MULTIPLE_MARKERS = "multiple_markers"
+    NEXT_LINE = "next_line"  # marker value continued on the next nonempty line
+    BOXED_FALLBACK = "boxed_fallback"  # no marker, so the visible LaTeX box was considered
     MALFORMED = "malformed"  # marker present, value empty or unparseable
     MISSING = "missing"
 

@@ -1,4 +1,4 @@
-"""Find the `FINAL:` marker in a response and cut its value out of the surrounding decoration.
+"""Extract a FINAL value or, for complete responses without a marker, a LaTeX box.
 
 Everything here runs in time linear in the input: marker detection is one anchored regex per line
 with possessive repeats (no backtracking), and value cleaning works on at most `SCAN_LIMIT`
@@ -29,16 +29,27 @@ _MARKER_LINE_FULL = re.compile(_MARKER_LINE.pattern + r"[^\n]*", _MARKER_LINE.fl
 _TRAILING_PUNCT = ".。,;!"
 _MARKDOWN = " \t*_`~|"
 _WRAPPERS = ("\\boxed", "\\textbf", "\\text", "\\mathbf", "\\mathrm")
+_BOX_TOKENS = re.compile(r"\\boxed\{|\\[\\{}]|[{}]")
+_BOX_WRAPPER = re.compile(r"\\(?:textbf|text|mathbf|mathrm)\{")
+_BOX_SPACING = re.compile(r"\\[ \t,;:!]|\\(?:qquad|quad)(?![A-Za-z])")
+_BOX_CONNECTOR = re.compile(
+    r"[\s$\\,;:、，；&+()[\]]*+"
+    r"(?:(?:text\{\s*)?(?:and|or|및|또는|와|과|と|または)(?:\s*\})?"
+    r"[\s$\\,;:、，；&+()[\]]*+)?"
+    r"(?:[A-Za-z]\s*=\s*)?",
+    re.IGNORECASE,
+)
 _QUOTES = {'"': '"', "'": "'", "“": "”", "‘": "’", "「": "」", "『": "』"}
 
 
 @dataclass(frozen=True, slots=True)
 class Extraction:
-    status: FormatStatus  # missing, multiple_markers, not_last_line, decorated, ok or malformed
-    value: str | None  # cleaned text after the last marker (NFKC); None only when missing
+    status: FormatStatus
+    value: str | None  # cleaned answer (NFKC) when available
     marker_count: int
     numeral_hazard: bool  # raw marker line has superscripts, circled digits or vulgar fractions
     raw_line: str = ""  # the marker line as written, before NFKC (for review)
+    issue: str | None = None
 
 
 def split_think(content: str) -> tuple[str, bool]:
@@ -117,13 +128,12 @@ def clean_value(rest: str, prefix: str) -> str:
     return text
 
 
-def extract_final(visible: str) -> Extraction:
+def extract_final(visible: str, *, allow_continuation: bool = True) -> Extraction:
     """Locate the last marker in the visible response and report the format status.
 
     `ok` needs the raw last nonempty line to be exactly `FINAL: value` (ASCII, upper case, one
     space, nothing stripped from the value). `FINAL:12`, `Final: 12`, full-width forms and wrapped
-    values are `decorated`. The status is the first that applies: missing, malformed (empty value),
-    multiple_markers, not_last_line, decorated, ok.
+    values are decorated. A blank marker can take the next nonempty line as its value.
     """
     raw_lines = _LINE_BREAKS.sub("\n", visible).split("\n")
     text = normalise(visible)
@@ -133,11 +143,22 @@ def extract_final(visible: str) -> Extraction:
     last = matches[-1]
     end = text.find("\n", last.end())
     line_end = len(text) if end < 0 else end
-    value = clean_value(text[last.end() : line_end], last.group("prefix"))
+    tail = text[last.end() : line_end]
+    value = clean_value(tail, last.group("prefix"))
     on_last_line = not text[line_end:].strip()
 
     index = text.count("\n", 0, last.start())
     raw_line = raw_lines[index].rstrip() if index < len(raw_lines) else ""
+    if allow_continuation and not value and (last.group("prefix") or not tail.strip()):
+        for next_line in raw_lines[index + 1 :]:
+            if next_line.strip():
+                next_value = clean_value(normalise(next_line), "")
+                if next_value:
+                    hazard = any(unicodedata.category(c) == "No" for c in next_line)
+                    return Extraction(
+                        FormatStatus.NEXT_LINE, next_value, len(matches), hazard, next_line.strip()
+                    )
+                break
     hazard = any(unicodedata.category(c) == "No" for c in raw_line[: SCAN_LIMIT + 200])
     exact = (
         text.count("\n") + 1 == len(raw_lines)
@@ -155,3 +176,60 @@ def extract_final(visible: str) -> Extraction:
     else:
         status = FormatStatus.OK if exact else FormatStatus.DECORATED
     return Extraction(status, value, len(matches), hazard, raw_line.strip())
+
+
+def _clean_box(raw: str) -> str:
+    value = _BOX_SPACING.sub(" ", normalise(raw)).strip()
+    while value:
+        if value.startswith("$") and value.endswith("$") and len(value) >= 2:
+            value = value[1:-1].strip()
+            continue
+        wrapper = _BOX_WRAPPER.match(value)
+        if wrapper and value.endswith("}") and _balanced(value[wrapper.end() : -1]):
+            value = value[wrapper.end() : -1].strip()
+            continue
+        break
+    return value
+
+
+def extract_boxed(visible: str) -> Extraction | None:
+    """Scan balanced boxes in visible text and decline a cluster of different answers."""
+    status = FormatStatus.BOXED_FALLBACK
+    depth = start = end = 0
+    raw = value = ""
+    joint = nested = False
+    for token in _BOX_TOKENS.finditer(visible):
+        symbol = token.group()
+        if symbol == r"\boxed{":
+            if depth:
+                nested = True
+            else:
+                start = token.end()
+            depth += 1
+        elif depth and symbol == "{":
+            depth += 1
+        elif depth and symbol == "}":
+            depth -= 1
+            if depth:
+                continue
+            candidate = visible[start : token.start()]
+            cleaned = _clean_box(candidate) if len(candidate) <= SCAN_LIMIT else candidate
+            gap = visible[end : start - len(r"\boxed{")]
+            # Boxes on one line, or across lines separated only by a connector,
+            # can represent components of a single answer.
+            linked = end > 0 and (
+                ("\n" not in gap and not _LINE_BREAKS.search(gap))
+                or _BOX_CONNECTOR.fullmatch(gap) is not None
+            )
+            joint = nested or (linked and (joint or cleaned != value))
+            nested = False
+            raw, value, end = candidate, cleaned, token.end()
+    if depth:
+        return Extraction(status, None, 0, False, issue="boxed_unbalanced")
+    if not end:
+        return None
+    if joint or not value:
+        issue = "boxed_ambiguous" if joint else "boxed_empty"
+        return Extraction(status, None, 0, False, issue=issue)
+    hazard = any(unicodedata.category(c) == "No" for c in raw)
+    return Extraction(status, value, 0, hazard, raw)

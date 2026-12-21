@@ -129,7 +129,7 @@ MARKER_ROWS: list[Row] = [
     ("FINAL: .", U, MAL, None, "empty_value", True),
     ("**FINAL:**", U, MAL, None, "empty_value", True),
     ("FINAL: $$", U, MAL, None, "empty_value", True),
-    ("FINAL:\n47", U, MAL, None, "empty_value", True),  # the value is on the next line
+    ("FINAL:\n47", C, FormatStatus.NEXT_LINE, "47", "numeric_match", False),
     # several markers: the last one is graded
     ("FINAL: 3\nFINAL: 47", C, MULTI, "47", "numeric_match", False),
     ("FINAL: 47\nFINAL: 3", W, MULTI, "3", "numeric_mismatch", False),
@@ -153,6 +153,136 @@ MARKER_ROWS: list[Row] = [
 
 def test_marker_and_format_rows(int_item: Item) -> None:
     _check(int_item, MARKER_ROWS)
+
+
+@pytest.mark.parametrize(
+    ("content", "finish", "correctness", "status", "reason"),
+    [
+        (r"\boxed{47}", "stop", C, FormatStatus.BOXED_FALLBACK, "numeric_match"),
+        (r"\boxed{46}", "stop", W, FormatStatus.BOXED_FALLBACK, "numeric_mismatch"),
+        (r"\boxed{47}", "length", U, MISS, "no_marker"),
+        (r"\boxed{47}", None, U, MISS, "no_marker"),
+        (r"<think>\boxed{47}</think>Unclear.", "stop", U, MISS, "no_marker"),
+        ("FINAL:\n47", "length", U, MAL, "empty_value"),
+        ("**FINAL:**\n47", "stop", C, FormatStatus.NEXT_LINE, "numeric_match"),
+        ("FINAL:\n\n4²", "stop", U, FormatStatus.NEXT_LINE, "unsafe_numeral"),
+        ("FINAL: 46\n" + r"\boxed{47}", "stop", W, NOTLAST, "numeric_mismatch"),
+        (r"\boxed{47}" + "\nFINAL:", "stop", U, MAL, "empty_value"),
+        (
+            r"\boxed{46}" + "\nThen the remaining result is " + r"\boxed{47}",
+            "stop",
+            C,
+            FormatStatus.BOXED_FALLBACK,
+            "numeric_match",
+        ),
+        (
+            r"\boxed{46} \text{and} \boxed{47}",
+            "stop",
+            U,
+            FormatStatus.BOXED_FALLBACK,
+            "boxed_ambiguous",
+        ),
+        (
+            r"\boxed{46}" + "\nand " + r"\boxed{47}\boxed{47}",
+            "stop",
+            U,
+            FormatStatus.BOXED_FALLBACK,
+            "boxed_ambiguous",
+        ),
+        (r"\boxed{47}, \boxed{47}", "stop", C, FormatStatus.BOXED_FALLBACK, "numeric_match"),
+        (
+            r"x=\boxed{46}" + "\n" + r"\text{and} y=\boxed{47}",
+            "stop",
+            U,
+            FormatStatus.BOXED_FALLBACK,
+            "boxed_ambiguous",
+        ),
+        (r"\boxed{47} \boxed{", "stop", U, FormatStatus.BOXED_FALLBACK, "boxed_unbalanced"),
+        (r"\boxed{}", "stop", U, FormatStatus.BOXED_FALLBACK, "boxed_empty"),
+        (r"\boxed{4²}", "stop", U, FormatStatus.BOXED_FALLBACK, "unsafe_numeral"),
+        (r"\\boxed{47}", "stop", U, MISS, "no_marker"),
+    ],
+)
+def test_boxed_and_continuation_statuses(
+    int_item: Item,
+    content: str,
+    finish: str | None,
+    correctness: Correctness,
+    status: FormatStatus,
+    reason: str,
+) -> None:
+    grade = grade_response(int_item, "en", content, finish)
+    assert (grade.correctness, grade.format_status, grade.reason) == (correctness, status, reason)
+    assert grade.needs_review == (correctness is U)
+
+
+def test_boxed_numeric_cleanup_and_continued_fraction(make_item: MakeItem) -> None:
+    integer = make_item(answer={"type": "integer", "value": 1047})
+    fraction = make_item(answer={"type": "fraction", "value": "14/45"})
+    _check(
+        integer,
+        [
+            (
+                r"\boxed{$\mathbf{\mathrm{\ 1,047\ }}$}",
+                C,
+                FormatStatus.BOXED_FALLBACK,
+                "1047",
+                "numeric_match",
+                False,
+            ),
+        ],
+    )
+    _check(
+        fraction,
+        [
+            (
+                r"\boxed{\textbf{\dfrac{14}{45}}}",
+                C,
+                FormatStatus.BOXED_FALLBACK,
+                "14/45",
+                "numeric_match",
+                False,
+            ),
+            (
+                "FINAL:\n \n" + r"\frac{14}{45}",
+                C,
+                FormatStatus.NEXT_LINE,
+                "14/45",
+                "numeric_match",
+                False,
+            ),
+        ],
+    )
+
+
+@pytest.mark.parametrize(("language", "answer"), [("ko", "동"), ("ja", "동"), ("ja", "東")])
+def test_boxed_short_text(text_item: Item, language: str, answer: str) -> None:
+    grade = grade_response(text_item, language, rf"\boxed{{\text{{{answer}}}}}", "stop")
+    assert (grade.correctness, grade.format_status, grade.parsed_answer) == (
+        C,
+        FormatStatus.BOXED_FALLBACK,
+        answer,
+    )
+
+
+@pytest.mark.parametrize(
+    ("content", "correctness"),
+    [
+        (r"\boxed{B}", C),
+        (r"\boxed{B. blue lamp}", C),
+        (r"\boxed{\text{B. } blue lamp}", C),
+        (r"\boxed{\textbf{B.}\ blue lamp}", C),
+        (r"\boxed{A. red lamp}", W),
+        (r"\boxed{B. red lamp}", U),
+        (r"\boxed{blue lamp}", U),
+        (r"\boxed{B blue lamp}", U),
+        (r"\boxed{**B**}", U),
+        (r"\boxed{the answer is B}", U),
+    ],
+)
+def test_boxed_choice(mc_item: Item, content: str, correctness: Correctness) -> None:
+    grade = grade_response(mc_item, "en", content, "stop")
+    assert (grade.correctness, grade.format_status) == (correctness, FormatStatus.BOXED_FALLBACK)
 
 
 # ------------------------------------------------------------------ numbers
@@ -446,7 +576,7 @@ def test_truncated_response_with_a_valid_marker_is_graded_normally(int_item: Ite
 
 
 def test_every_grade_carries_the_scorer_version(int_item: Item) -> None:
-    assert SCORER_VERSION
+    assert SCORER_VERSION == "2"
     for content in ("FINAL: 47", "", "junk", "FINAL: x"):
         grade = grade_response(int_item, "en", content, "stop")
         assert grade.scorer_version == SCORER_VERSION

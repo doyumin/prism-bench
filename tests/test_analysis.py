@@ -97,6 +97,21 @@ def test_denominators_weights_and_direction() -> None:
     assert missing["n"] == 0 and missing["missing"] == 4 and missing["mean"] is None
 
 
+def test_strict_format_sensitivity_keeps_the_primary_denominator() -> None:
+    rows = [_trial("a", "math", "en", "correct", repeat=i) for i in range(4)]
+    for row, status in zip(rows, ("ok", "boxed_fallback", "next_line", "missing"), strict=True):
+        row.update(format_status=status, scorer_version="2")
+    tables = compute_tables(rows, {"A": {"concurrency": 1}}, ("en",), 4)
+    overall = {
+        row["scenario"]: row
+        for row in tables["accuracy"]
+        if row["scope"] == "overall" and row["sample"] == "available"
+    }
+    assert overall["completed"]["estimate"] == 100.0
+    assert overall["strict_format"]["estimate"] == 25.0
+    assert overall["completed"]["n_trials"] == overall["strict_format"]["n_trials"] == 4
+
+
 def test_pairing_between_models_and_metric_pairs() -> None:
     rows = [
         _trial(item, "math", lang, "correct", model=model)

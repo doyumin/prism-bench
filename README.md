@@ -104,12 +104,21 @@ prism review set --trial <ID> --decision correct|incorrect|unresolved --reviewer
 | `timeout` | 시간 초과(기본은 재시도 안 함) |
 | `context_error` | 서버가 컨텍스트 크기 문제로 거부 |
 
-채점은 서로 독립적인 네 가지를 따로 기록합니다: 정답 여부(`correct`/`incorrect`/`unresolved`), 생성 상태(`complete`/`truncated`/`empty`/`other`), 형식 준수(`FINAL:` 표지: `ok`/`decorated`/`not_last_line`/`multiple_markers`/`malformed`/`missing`), 요청 언어 준수(`compliant`/`mismatch`/`mixed`/`unknown`).
+채점은 정답 여부, 생성 상태, 응답 형식, 요청 언어 준수 여부를 따로 기록합니다.
+정답 상태는 `correct`/`incorrect`/`unresolved`이며 생성 상태는
+`complete`/`truncated`/`empty`/`other`입니다. 요청 언어 준수 상태는
+`compliant`/`mismatch`/`mixed`/`unknown`입니다.
+채점기 버전 2는 값이 비어 있는 `FINAL:` 표지 뒤의 첫 번째 비어 있지 않은 줄을
+`next_line`으로 기록합니다. 표지가 없는 완료 응답은 화면에 표시되는 답변의 마지막
+`\boxed{…}`를 `boxed_fallback`으로 처리합니다. 여러 상자가 하나의 답을 이루거나
+값이 모호하면 검토 대상으로 남깁니다. 엄격한 형식 준수는 `ok`로 표시합니다.
 
 분모(denominator)
 
 - **엄격 정확도**: 분모는 `completed` 시행 수이며 `unresolved`(와 아직 채점 안 된 것)는 실패로 셉니다. 예: `strict accuracy: 40 correct of 60 completed trials`.
 - **해결된 것만**: `correct / (correct + incorrect)` 의 개수도 함께 보여 줍니다.
+- **엄격한 형식**: 완료 시행 중 형식이 `ok`이고 정답인 시행을 집계합니다.
+  `prism analyze`의 정확도 표에도 `strict_format` 민감도 행이 표시됩니다.
 - `technical_failure`, `timeout`, `context_error`, `pending` 은 모델 응답이 아니므로 분모 밖입니다. 대신 **커버리지**(`N of M planned trials produced a model response`)로 보고합니다.
 - 비율(%)이나 신뢰구간은 계산하지 않습니다. 개수와 분모만 표시합니다.
 
@@ -128,7 +137,6 @@ prism review set --trial <ID> --decision correct|incorrect|unresolved --reviewer
 - LM Studio의 **오류 응답 형태는 문서화되어 있지 않아** HTTP/오류 분류는 파일럿 전까지 검증되지 않았습니다.
 - **언어 판별은 휴리스틱**(문자 종류 비율)입니다. 짧은 응답이나 한자만 있는 응답은 `unknown`이 될 수 있습니다.
 - 예시 데이터는 합성이고 프롬프트는 초안입니다. `main` 단계는 합성 데이터를 거부합니다.
-- 이 단계에는 통계 분석과 시각화가 없습니다.
 
 ## 개발
 

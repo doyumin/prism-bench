@@ -164,8 +164,15 @@ def _score(row: JsonDict) -> float:
     return float(
         row["final_correctness"] == "correct"
         and row.get("generation_status") not in {"empty", "truncated"}
-        and row.get("format_status") not in {"missing", "malformed"}
+        and (
+            row.get("scorer_version") != "1"
+            or row.get("format_status") not in {"missing", "malformed"}
+        )
     )
+
+
+def _strict_format_score(row: JsonDict) -> float:
+    return _score(row) if row.get("format_status") == "ok" else 0.0
 
 
 def _semantic_score(row: JsonDict) -> float:
@@ -206,6 +213,7 @@ def _accuracy(tables: dict[str, list[JsonDict]], condition: JsonDict, rows: list
     )
     for scenario, states, score in (
         ("completed", ("completed",), _score),
+        ("strict_format", ("completed",), _strict_format_score),
         ("reviewed_semantic", ("completed",), _semantic_score),
         ("timeout_as_zero", ("completed", "timeout"), _score),
         ("terminal_failures_as_zero", STATES[:-1], _score),

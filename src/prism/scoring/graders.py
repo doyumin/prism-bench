@@ -20,7 +20,7 @@ from prism.dataset import (
     ShortTextAnswer,
 )
 from prism.scoring.language import detect
-from prism.scoring.parser import extract_final, split_think
+from prism.scoring.parser import extract_boxed, extract_final, split_think
 from prism.types import (
     Correctness,
     FormatStatus,
@@ -30,7 +30,7 @@ from prism.types import (
     LanguageStatus,
 )
 
-SCORER_VERSION = "1"
+SCORER_VERSION = "2"
 
 MAX_VALUE_CHARS = 200  # longer values are not answers; parsed_answer keeps this many characters
 MAX_NUMBER_CHARS = 64  # numeric literals longer than this are rejected (huge-int guard)
@@ -45,6 +45,10 @@ _TOKEN = re.compile(
 _PLAIN_INT = re.compile(r"[+-]?[0-9]+")
 _GROUPED = re.compile(r"(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)(?:\.[0-9]+)?|\.[0-9]+")
 _CHOICE = re.compile(r"[(\[]?([A-Za-z])[)\].:\-–]?(?: +(.*))?")
+_BOXED_CHOICE_PREFIX = re.compile(
+    r"(?P<wrapper>\\(?:textbf|text|mathbf|mathrm)\{\s*)?"
+    r"([A-Za-z][.):\-–])\s*(?(wrapper)\}\s*)"
+)
 _UNIT_WRAP = re.compile(r"\\(?:text|textrm|mathrm)\{(.*)\}")
 _MINUS_SIGNS = str.maketrans({c: "-" for c in "\u2212\u2010\u2011\u2012\u2013"})
 
@@ -252,7 +256,13 @@ def _grade(item: Item, language: str, content: str, finish_reason: str | None) -
             language_detail=language_detail,
         )
 
-    extraction = extract_final(visible)
+    extraction = extract_final(
+        visible, allow_continuation=generation is not GenerationStatus.TRUNCATED
+    )
+    if extraction.status is FormatStatus.MISSING and generation is GenerationStatus.COMPLETE:
+        boxed = extract_boxed(visible)
+        if boxed is not None:
+            extraction = boxed
     if extraction.status is FormatStatus.MISSING:
         reason = "no_marker"
         if not content.strip():
@@ -260,13 +270,26 @@ def _grade(item: Item, language: str, content: str, finish_reason: str | None) -
         elif unclosed:
             reason += ": unclosed_think"
         return grade(Correctness.UNRESOLVED, FormatStatus.MISSING, None, reason, True)
+    if extraction.issue is not None:
+        return grade(Correctness.UNRESOLVED, extraction.status, None, extraction.issue, True)
     value = extraction.value or ""
     if not value:
         return grade(Correctness.UNRESOLVED, FormatStatus.MALFORMED, None, "empty_value", True)
     hazard_text = extraction.raw_line if extraction.numeral_hazard else None
-    verdict = _grade_value(item, language, value, hazard_text)
     fmt = extraction.status
-    if verdict.malformed:
+    if fmt is FormatStatus.BOXED_FALLBACK and isinstance(item.answer, MultipleChoiceAnswer):
+        if prefix := _BOXED_CHOICE_PREFIX.match(value):
+            value = f"{prefix.group(2)} {value[prefix.end() :]}".rstrip()
+        elif re.match(r"[A-Za-z]\s+\S", value):
+            return grade(
+                Correctness.UNRESOLVED,
+                fmt,
+                value[:MAX_VALUE_CHARS],
+                "choice_label_not_delimited",
+                True,
+            )
+    verdict = _grade_value(item, language, value, hazard_text)
+    if verdict.malformed and fmt not in {FormatStatus.NEXT_LINE, FormatStatus.BOXED_FALLBACK}:
         fmt = FormatStatus.MALFORMED
     elif fmt is FormatStatus.OK and not verdict.tidy:
         fmt = FormatStatus.DECORATED

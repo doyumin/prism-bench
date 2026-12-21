@@ -215,6 +215,7 @@ class OpenAICompatibleProvider:
                 "key": _field(entry, "key", str),
                 "type": _field(entry, "type", str),
                 "instance_id": _field(instance, "id", str),
+                "instance_engine": _field(instance, "engine", str),
                 "architecture": _field(entry, "architecture", str),
                 "format": _field(entry, "format", str),
                 "quantization": _field(quantization, "name", str),
@@ -321,6 +322,18 @@ class OpenAICompatibleProvider:
                             latency_s=perf_counter() - start,
                         )
                     response_model = _field(chunk, "model", str) or response_model
+                    # Observed: LM Studio answers an unknown model name with whichever model is
+                    # loaded, so a swap during a run would otherwise mix models silently.
+                    if (
+                        self._flavor == "lmstudio"
+                        and response_model is not None
+                        and response_model != request.payload.get("model")
+                    ):
+                        raise FatalError(
+                            "The backend answered with a different model than requested",
+                            partial_raw=partial_raw(),
+                            latency_s=perf_counter() - start,
+                        )
                     usage = _field(chunk, "usage", dict) or usage
                     stats = _field(chunk, "stats", dict) or stats
                     choices = _list(chunk.get("choices"))

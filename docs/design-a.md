@@ -127,5 +127,8 @@ loaded instance, because the server would otherwise load one silently. LM Studio
 shapes, so the HTTP/error mapping is unverified until the pilot. The selected engine versions come from
 the read-only `lms runtime ls` and are part of the fingerprint, so an engine update halts a resume.
 
+A response whose `model` differs from the requested one is `FatalError`: LM Studio answers unknown names
+with the loaded model.
+
 ### `cli.py`
 `validate, plan, pilot, run, status, pause, resume, cancel, rescore, review list|set, export`.

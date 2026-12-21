@@ -14,9 +14,11 @@ models:
     # total_parameters stays null on purpose: the "4B" in the model label is not a verified
     # dense parameter count, and a descriptive field needs documentation behind it.
     total_parameters: null
-    # Whether reasoning ("thinking") mode is on is an OPEN DECISION for the operator. It is not
-    # set here (no extra_body); decide it, document it and freeze it before the main run.
-    expected_environment: {}                # to be filled from the pilot preflight, then frozen
+    expected_environment:                   # observed on 2026-12-21; the run halts if it differs
+      quantization: 4bit
+      format: mlx
+      context_length: 8192
+      parallel: 4
 languages: [ko, en, ja]
 repeats: 1                                  # to be frozen after the pilot
 run_seed: 20261221                          # to be frozen after the pilot
@@ -24,6 +26,11 @@ scheduler_seed: 20261222                    # to be frozen after the pilot
 sampling:
   temperature: 0.4                          # to be frozen after the pilot (candidates 0.3-0.5)
   max_tokens: 4096                          # to be frozen after the pilot (generous guard)
+  extra_body:
+    # Reasoning ON (operator decision, 2026-12-21), sent explicitly instead of relying on the
+    # default. The backend accepts none|minimal|low|medium|high|xhigh, but this model only
+    # advertises off/on, so "high" means "on" and is not a graded effort level.
+    reasoning_effort: high
   # top_p and top_k are not sent in the pilot. The main stage must fix both explicitly,
   # so choose them after the pilot and freeze them.
 execution:

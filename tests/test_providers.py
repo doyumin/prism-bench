@@ -352,3 +352,18 @@ async def test_named_error_event_without_error_wrapper() -> None:
         await provider.aclose()
     assert exc.value.partial_raw == data
     assert exc.value.http_status == 503
+
+
+async def test_answer_from_another_model_is_fatal() -> None:
+    chunk = '{"model":"other","choices":[{"delta":{"content":"FINAL: 1"},"finish_reason":"stop"}]}'
+    provider = OpenAICompatibleProvider(
+        _config(),
+        transport=httpx.MockTransport(
+            lambda r: httpx.Response(200, text=f"data: {chunk}\n\ndata: [DONE]\n\n")
+        ),
+    )
+    try:
+        with pytest.raises(FatalError, match="different model"):
+            await provider.complete(ChatRequest({"model": "wanted", "messages": []}, 5))
+    finally:
+        await provider.aclose()

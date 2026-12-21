@@ -59,7 +59,8 @@ def test_pilot_config_values() -> None:
     (model,) = config.models
     assert model.id == "google/gemma-4-e4b"
     assert model.total_parameters is None
-    assert model.expected_environment == {}
+    assert model.expected_environment["quantization"] == "4bit"
+    assert config.sampling.extra_body == {"reasoning_effort": "high"}
     assert config.sampling.temperature == 0.4
     assert config.sampling.max_tokens == 4096
     assert config.sampling.extra_body == {}  # reasoning mode is an open decision
@@ -86,7 +87,7 @@ def test_pilot_comments_flag_provisional_values_and_open_decisions() -> None:
     text = " ".join(PILOT.read_text("utf-8").replace("#", " ").split())  # undo comment wrapping
     assert "4B" in text
     assert "not a verified dense parameter count" in text
-    assert "open decision" in text.lower()
+    assert "Reasoning ON (operator decision" in text
     assert "reasoning" in text.lower()
 
 

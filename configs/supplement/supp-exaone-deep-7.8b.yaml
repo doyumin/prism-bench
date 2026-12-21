@@ -1,0 +1,38 @@
+name: supp-exaone-deep-7.8b
+stage: exploratory
+dataset: ../../datasets/main-v1/manifest.json
+prompts: ../../configs/prompts/v1.0.yaml
+provider:
+  kind: openai_compatible
+  flavor: lmstudio
+  base_url: http://windows:1234      # the Windows PC on the private Tailscale network
+  allow_remote: true
+models:
+  - id: exaone-deep-7.8b
+    family: exaone-deep
+    total_parameters: 7800000000
+    license: EXAONE AI Model License 1.1 - NC
+    documentation:
+      - https://huggingface.co/LGAI-EXAONE/EXAONE-Deep-7.8B
+    notes: "Korean and English. File: LGAI-EXAONE/EXAONE-Deep-7.8B-GGUF. Template override adds the missing [BOS] (configs/lmstudio/). Ran on a Windows PC, Radeon RX 9060 XT 16 GB, LM Studio llama.cpp Vulkan 2.89.0."
+    expected_environment:
+      quantization: Q4_K_M
+      format: gguf
+      context_length: 20480
+      parallel: 2
+languages: [ko, en, ja]
+repeats: 1
+run_seed: 20261221
+scheduler_seed: 20261222
+sampling:
+  temperature: 0.6
+  top_p: 0.95
+  top_k: 64
+  max_tokens: 8192
+  repeat_penalty: 1.0
+  extra_body:
+    reasoning_effort: high
+    min_p: 0
+execution:
+  concurrency: 2
+  request_timeout_s: 1800

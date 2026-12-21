@@ -1,0 +1,38 @@
+name: supp-qwen3-swallow-8b-rl-v0.2
+stage: exploratory
+dataset: ../../datasets/main-v1/manifest.json
+prompts: ../../configs/prompts/v1.0.yaml
+provider:
+  kind: openai_compatible
+  flavor: lmstudio
+  base_url: http://windows:1234      # the Windows PC on the private Tailscale network
+  allow_remote: true
+models:
+  - id: qwen3-swallow-8b-rl-v0.2
+    family: qwen3-swallow
+    total_parameters: 8200000000
+    license: Apache-2.0
+    documentation:
+      - https://huggingface.co/tokyotech-llm/Qwen3-Swallow-8B-RL-v0.2
+    notes: "Japanese and English, built on Qwen3-8B. File: rinrin0413/Qwen3-Swallow-8B-RL-v0.2-Q4_K_M-GGUF. Ran on a Windows PC, Radeon RX 9060 XT 16 GB, LM Studio llama.cpp Vulkan 2.89.0."
+    expected_environment:
+      quantization: Q4_K_M
+      format: gguf
+      context_length: 20480
+      parallel: 2
+languages: [ko, en, ja]
+repeats: 1
+run_seed: 20261221
+scheduler_seed: 20261222
+sampling:
+  temperature: 0.6
+  top_p: 0.95
+  top_k: 64
+  max_tokens: 8192
+  repeat_penalty: 1.0
+  extra_body:
+    reasoning_effort: high
+    min_p: 0
+execution:
+  concurrency: 2
+  request_timeout_s: 1800

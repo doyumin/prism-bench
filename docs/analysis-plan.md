@@ -76,3 +76,18 @@ easy for E4B, and (b) the length limit, not reasoning, caused most failures. Cha
   language of the reasoning text, per model and prompt language.
 - Supplement (language-oriented models, about 8B, GGUF Q4_K_M) is a separate, exploratory experiment. Its
   size is fixed from measured speed before its first main-stage request; its results are not pooled with Gemma.
+
+## Supplement fixed, 2026-12-21, before its first request on the main items
+
+- Question: do models built mainly for one language show a different language pattern? Exploratory only.
+- Models, all about 8B, GGUF Q4_K_M: Qwen3-8B (multilingual reference), EXAONE-Deep-7.8B (Korean/English),
+  Qwen3-Swallow-8B-RL (Japanese/English), Olmo-3-7B-Think (English).
+- All 50 items, 3 languages, **1 repeat**: 150 trials per model, 600 in total. Size chosen from synthetic
+  smoke runs (12 trials each: 142, 223, 79 and 665 seconds) so that it finishes overnight; accuracy was not a reason.
+- Order: Qwen3, EXAONE, Swallow, Olmo. If the deadline stops the run, unfinished models are reported as
+  incomplete and not compared.
+- Settings: `configs/supplement/`, one Windows PC (Radeon RX 9060 XT). Same prompts and scorer as the main run,
+  but temperature 0.6, another machine, runtime and quantisation, so numbers are not compared with Gemma directly.
+- Reported: accuracy per language with intervals, the paired differences without confirmatory p-values, the share
+  of proper FINAL lines, and answers in the wrong language. With one repeat, no consistency measure.
+- The main run had finished, and its language results had been computed, when this section was written.

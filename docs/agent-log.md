@@ -28,3 +28,9 @@ checked through their behaviour. Sol was not used as a reviewer.
 | Item pre-check | GPT-6.2 Sol | At the operator's request: solved the 50 drafts blind (all matched the keys), marked what a human should look at. The lead applied 8 wording fixes. This is not a human review |
 | Drafting | Claude Sonnet 5.5 | 30 harder candidate items after the first calibration showed a ceiling |
 | Item pre-check | GPT-6.2 Sol | Same blind check on the 30 candidates; 8 items reworded. Blind answers differed from the key on two items: one real ambiguity, one slip by the checker |
+| Implementation | GPT-6.2 Sol | Scorer version 2 (next-line and boxed answers, strict-format sensitivity) |
+| Implementation | GPT-6.2 Sol | LM Studio diagnosis of context errors and EXAONE output; Windows guide |
+| Implementation | GPT-6.2 Sol | Final dataset build script and selection record |
+| Lead | Claude Opus 5.5 | Item selection, freeze, main run, one-command Windows setup, supplement operations |
+
+Astra was not used.

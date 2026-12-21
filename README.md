@@ -140,3 +140,18 @@ prism review set --trial <ID> --decision correct|incorrect|unresolved --reviewer
 ```
 
 설계 계약은 `docs/design-a.md`, 요구 사항 원문은 `SPEC.md` 입니다.
+
+## 분석 보고서
+
+```sh
+prism analyze --run RUN_ID --out artifacts/analysis/RUN_ID
+prism analyze --run RUN_A --run RUN_B --out artifacts/analysis/combined
+```
+
+다른 데이터베이스는 `--db PATH`로 지정합니다. 기존 분석 파일을 덮어쓰려면 `--force`를
+사용합니다. `report.html`은 브라우저에서 바로 열 수 있으며, 같은 폴더에 CSV 표,
+`summary.json`, 발표용 PNG(16:9, 200 dpi)와 SVG가 저장됩니다.
+여러 실행을 합칠 때는 데이터셋, 프롬프트, 샘플링, 언어, 반복 수, 채점기 버전과 실험 단계 및
+합성 여부가 같아야 하며 각 모델은 한 실행에만 있어야 합니다.
+미완료 실행에는 `INCOMPLETE`가 표시됩니다. 시간 초과를 포함한 분모 차이와 공통 비교에서
+빠진 문항은 보고서에서 확인할 수 있습니다.

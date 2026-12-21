@@ -17,3 +17,11 @@ None.
 
 Review: the lead reviewed all code except the CLI, export and test files line by line; those were
 checked through their behaviour. Sol was not used as a reviewer.
+
+## Milestone A+ (started 2026-12-21, no dashboard because of the deadline)
+
+| Role | Agent | Work |
+|---|---|---|
+| Implementation | GPT-6.2 Sol | `prism analyze`: statistics, charts, HTML report |
+| Drafting | Claude Sonnet 5.5 | Draft study items and translations, for human review |
+| Lead | Claude Opus 5.5 | Analysis plan, code review of the statistics |

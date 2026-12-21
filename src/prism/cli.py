@@ -814,6 +814,16 @@ def cmd_export(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def cmd_analyze(args: argparse.Namespace) -> int:
+    from prism.analysis import analyze_runs
+
+    out = Path(args.out)
+    summary = analyze_runs(_require_db(args), args.run, out, force=args.force)
+    flags = " ".join(summary["flags"])
+    print(f"Analyzed {summary['n_trials']} planned trials to {out} {flags}".rstrip())
+    return EXIT_OK
+
+
 # --- argument parsing and entry point --------------------------------------------------------
 
 
@@ -874,6 +884,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--out", help="output directory (default artifacts/exports/RUN)")
     p.add_argument("--force", action="store_true", help="overwrite existing files")
     p.add_argument("--bom", action="store_true", help="write a UTF-8 BOM (for Excel)")
+    p = command("analyze", cmd_analyze, "analyze one or more comparable runs")
+    p.add_argument("--run", action="append", required=True)
+    p.add_argument("--out", required=True)
+    p.add_argument("--force", action="store_true", help="overwrite analysis files")
     return parser
 
 

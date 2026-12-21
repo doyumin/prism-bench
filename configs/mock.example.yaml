@@ -1,0 +1,22 @@
+# Runs the whole SYNTHETIC sample dataset with the mock provider. No network, no model.
+# Results of this run are software tests, never research results.
+name: mock-sample
+stage: mock
+dataset: ../datasets/sample/manifest.json   # relative to this file
+prompts: prompts/v0.1-draft.yaml
+provider:
+  kind: mock
+  latency_s: 0.0
+  scenario: correct
+models:
+  - id: mock-model
+languages: [ko, en, ja]
+repeats: 2
+run_seed: 20261221
+scheduler_seed: 20261222
+sampling:
+  temperature: 0.4
+  max_tokens: 512
+execution:
+  concurrency: 1
+  warmup_requests: 0

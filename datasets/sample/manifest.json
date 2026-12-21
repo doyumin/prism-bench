@@ -1,0 +1,14 @@
+{
+  "name": "prism-sample-synthetic",
+  "version": "0.1.0-sample",
+  "items_file": "items.jsonl",
+  "sha256": "a3f0d56ecaffa3b9c278f5b165699c15dc88a1701fdada89d929a39a8c1e8749",
+  "synthetic": true,
+  "languages": [
+    "ko",
+    "en",
+    "ja"
+  ],
+  "item_count": 10,
+  "description": "SYNTHETIC SAMPLE. AI-generated items for testing the software only. Never use for research results."
+}

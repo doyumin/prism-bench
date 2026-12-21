@@ -1,0 +1,19 @@
+# Agent log
+
+Who did what with AI assistance. Every Astra use is listed, as the operator asked.
+
+## Astra uses
+
+None.
+
+## Milestone A
+
+| Role | Agent | Work |
+|---|---|---|
+| Lead | Claude Opus 5.5 | Contracts (`types`, `config`, `schema.sql`, provider errors), design, final review |
+| Implementation | GPT-6.2 Sol | Storage, scheduler, manifest, executor, providers and their tests |
+| Implementation | Claude Sonnet 5.5 | Dataset validation, prompts, scoring, synthetic sample and their tests |
+| Implementation | Claude Sonnet 5.5 | CLI, exports, README, acceptance tests |
+
+Review: the lead reviewed all code except the CLI, export and test files line by line; those were
+checked through their behaviour. Sol was not used as a reviewer.

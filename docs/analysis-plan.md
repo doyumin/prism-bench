@@ -98,3 +98,10 @@ Qwen3 slowed from about 40 to 13 tokens/s per answer once the KV cache shared by
 was paused after 80 of its 150 answers and resumed with one separate cache per slot (10,240 tokens each, still
 enough for a prompt plus 8,192 output tokens). Prompts, sampling and scoring did not change. The other three
 models use separate caches from their first answer. No accuracy figure was looked at before the change.
+
+### Change during the supplement, 2026-12-22 03:45: Olmo moved to the Mac mini
+
+At the measured pace Olmo would have finished on Windows around 13:00, after the deadline. It had no answers yet,
+so all 150 run on the Mac mini instead (Metal, same GGUF file, sampling and slots; own database
+`artifacts/supp-mac.db`). Language comparisons within Olmo are unaffected; comparing Olmo with the other three
+now also mixes two machines.

@@ -96,17 +96,17 @@ def page(main_runs: list[dict[str, Any]], supplement: list[dict[str, Any]]) -> s
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
         f"<title>Prism 진행 상황</title><style>{CSS}</style>"
         f"</head><body><h1>Prism 진행 상황</h1><p>{now:%H:%M:%S} 기준 · 자동 갱신</p>"
-        f"<h2 class=g>부 실험 · 윈도우</h2>{sections(supplement, now)}{later}"
-        f"<h2 class=g>주 실험 · 맥미니</h2>{sections(main_runs, now)}"
+        f"<h2 class=g>부 실험</h2>{sections(supplement, now)}{later}"
+        f"<h2 class=g>주 실험</h2>{sections(main_runs, now)}"
         f"{SCRIPT}</body></html>"
     )
 
 
 def main() -> None:
     while True:
-        data = [rows(ROOT / "artifacts" / name) for name in ("prism.db", "supp.db")]
+        data = [rows(ROOT / "artifacts" / name) for name in ("prism.db", "supp.db", "supp-mac.db")]
         temporary = OUT.with_suffix(".tmp")
-        temporary.write_text(page(*data), "utf-8")
+        temporary.write_text(page(data[0], data[1] + data[2]), "utf-8")
         os.replace(temporary, OUT)
         time.sleep(2)
 

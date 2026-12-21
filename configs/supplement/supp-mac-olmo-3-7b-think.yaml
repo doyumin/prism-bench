@@ -1,0 +1,37 @@
+name: supp-mac-olmo-3-7b-think
+stage: exploratory
+dataset: ../../datasets/main-v1/manifest.json
+prompts: ../../configs/prompts/v1.0.yaml
+provider:
+  kind: openai_compatible
+  flavor: lmstudio
+  base_url: http://127.0.0.1:1234
+models:
+  - id: olmo-3-7b-think
+    family: olmo-3
+    total_parameters: 7000000000
+    license: Apache-2.0
+    documentation:
+      - https://huggingface.co/allenai/Olmo-3-7B-Think
+    notes: "English-centred. File: lmstudio-community/Olmo-3-7B-Think-GGUF. Moved to the Mac mini (M6, 24 GB, llama.cpp Metal 2.84.0) before its first answer, for time."
+    expected_environment:
+      quantization: Q4_K_M
+      format: gguf
+      context_length: 20480
+      parallel: 2
+languages: [ko, en, ja]
+repeats: 1
+run_seed: 20261221
+scheduler_seed: 20261222
+sampling:
+  temperature: 0.6
+  top_p: 0.95
+  top_k: 64
+  max_tokens: 8192
+  repeat_penalty: 1.0
+  extra_body:
+    reasoning_effort: high
+    min_p: 0
+execution:
+  concurrency: 2
+  request_timeout_s: 1800

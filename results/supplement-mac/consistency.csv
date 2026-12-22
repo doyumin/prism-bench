@@ -1,0 +1,7 @@
+stage,synthetic,incomplete,flags,run_ids,row_type,model,language,metric,planned_items,missing_items,missing_parsed_trials,n,n_groups,n_categories,estimate,ci_low,ci_high,warning,label
+exploratory,false,false,"[""EXPLORATORY""]","[""5f579b21781a4617ae9c075a57536bd6""]",data,olmo-3-7b-think,ko,modal_share_pct,50,50,32,0,0,0,,,,no_observations,exploratory
+exploratory,false,false,"[""EXPLORATORY""]","[""5f579b21781a4617ae9c075a57536bd6""]",data,olmo-3-7b-think,ko,all_repeats_agreement_pct,50,50,32,0,0,0,,,,no_observations,exploratory
+exploratory,false,false,"[""EXPLORATORY""]","[""5f579b21781a4617ae9c075a57536bd6""]",data,olmo-3-7b-think,en,modal_share_pct,50,50,11,0,0,0,,,,no_observations,exploratory
+exploratory,false,false,"[""EXPLORATORY""]","[""5f579b21781a4617ae9c075a57536bd6""]",data,olmo-3-7b-think,en,all_repeats_agreement_pct,50,50,11,0,0,0,,,,no_observations,exploratory
+exploratory,false,false,"[""EXPLORATORY""]","[""5f579b21781a4617ae9c075a57536bd6""]",data,olmo-3-7b-think,ja,modal_share_pct,50,50,13,0,0,0,,,,no_observations,exploratory
+exploratory,false,false,"[""EXPLORATORY""]","[""5f579b21781a4617ae9c075a57536bd6""]",data,olmo-3-7b-think,ja,all_repeats_agreement_pct,50,50,13,0,0,0,,,,no_observations,exploratory

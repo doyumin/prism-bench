@@ -1,0 +1,2 @@
+stage,synthetic,incomplete,flags,run_ids,row_type,family,baseline_model,comparison_model,baseline_parameters,comparison_parameters,left,right,n,n_groups,n_categories,estimate,ci_low,ci_high,baseline_gap_pp,baseline_ci_low,baseline_ci_high,comparison_gap_pp,comparison_ci_low,comparison_ci_high,dropped_items,warning,label
+exploratory,false,false,"[""EXPLORATORY""]","[""5f579b21781a4617ae9c075a57536bd6""]",empty,,,,,,,,0,,,,,,,,,,,,,,

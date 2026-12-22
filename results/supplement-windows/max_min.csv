@@ -1,0 +1,4 @@
+stage,synthetic,incomplete,flags,run_ids,row_type,model,accuracy_pct,n,n_groups,n_categories,estimate,ci_low,ci_high,warning,label
+exploratory,false,false,"[""EXPLORATORY""]","[""868a4cb1c3c94f1ebd2f71b7bef1132f"",""a5151e3df03b407682dd091b4ff85c34"",""8c89300dd02c4cb785bbc3339661d31c""]",data,qwen3-8b,"{""en"":88.0,""ja"":86.0,""ko"":86.0}",50,49,5,2.0,0.22222222222221433,12.222222222222214,,exploratory
+exploratory,false,false,"[""EXPLORATORY""]","[""868a4cb1c3c94f1ebd2f71b7bef1132f"",""a5151e3df03b407682dd091b4ff85c34"",""8c89300dd02c4cb785bbc3339661d31c""]",data,exaone-deep-7.8b,"{""en"":52.0,""ja"":50.0,""ko"":34.0}",50,49,5,18.0,6.0,34.22222222222222,,exploratory
+exploratory,false,false,"[""EXPLORATORY""]","[""868a4cb1c3c94f1ebd2f71b7bef1132f"",""a5151e3df03b407682dd091b4ff85c34"",""8c89300dd02c4cb785bbc3339661d31c""]",data,qwen3-swallow-8b-rl-v0.2,"{""en"":72.0,""ja"":60.0,""ko"":86.0}",50,49,5,26.0,12.0,41.2742424242424,,exploratory

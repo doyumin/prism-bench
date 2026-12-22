@@ -1,0 +1,21 @@
+prism.db human check: agree, disagree, rule left unresolved = [40, 0, 0]
+  google/gemma-4-e2b           en  correct 131/150  still unresolved 1
+  google/gemma-4-e2b           ja  correct 125/150  still unresolved 0
+  google/gemma-4-e2b           ko  correct 121/150  still unresolved 0
+  google/gemma-4-e4b           en  correct 139/150  still unresolved 2
+  google/gemma-4-e4b           ja  correct 130/150  still unresolved 0
+  google/gemma-4-e4b           ko  correct 135/150  still unresolved 0
+supp.db human check: agree, disagree, rule left unresolved = [0, 0, 0]
+  exaone-deep-7.8b             en  correct  35/50  still unresolved 13
+  exaone-deep-7.8b             ja  correct  30/50  still unresolved 15
+  exaone-deep-7.8b             ko  correct  24/50  still unresolved 20
+  qwen3-8b                     en  correct  44/50  still unresolved 6
+  qwen3-8b                     ja  correct  43/50  still unresolved 3
+  qwen3-8b                     ko  correct  44/50  still unresolved 3
+  qwen3-swallow-8b-rl-v0.2     en  correct  45/50  still unresolved 3
+  qwen3-swallow-8b-rl-v0.2     ja  correct  47/50  still unresolved 3
+  qwen3-swallow-8b-rl-v0.2     ko  correct  49/50  still unresolved 1
+supp-mac.db human check: agree, disagree, rule left unresolved = [0, 0, 0]
+  olmo-3-7b-think              en  correct  39/50  still unresolved 11
+  olmo-3-7b-think              ja  correct  34/50  still unresolved 11
+  olmo-3-7b-think              ko  correct  16/50  still unresolved 28

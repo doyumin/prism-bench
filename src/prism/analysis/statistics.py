@@ -161,13 +161,12 @@ def _key(row: JsonDict) -> ItemKey:
 
 
 def _score(row: JsonDict) -> float:
+    """Strict primary score (analysis plan): a missing or malformed answer is 0 even if a
+    reviewer accepts its content; `_semantic_score` reports the reviewer's decision."""
     return float(
         row["final_correctness"] == "correct"
         and row.get("generation_status") not in {"empty", "truncated"}
-        and (
-            row.get("scorer_version") != "1"
-            or row.get("format_status") not in {"missing", "malformed"}
-        )
+        and row.get("format_status") not in {"missing", "malformed"}
     )
 
 

@@ -107,7 +107,9 @@ def test_strict_format_sensitivity_keeps_the_primary_denominator() -> None:
         for row in tables["accuracy"]
         if row["scope"] == "overall" and row["sample"] == "available"
     }
-    assert overall["completed"]["estimate"] == 100.0
+    # A missing FINAL line scores 0 in the primary measure even when a reviewer accepted it.
+    assert overall["completed"]["estimate"] == 75.0
+    assert overall["reviewed_semantic"]["estimate"] == 100.0
     assert overall["strict_format"]["estimate"] == 25.0
     assert overall["completed"]["n_trials"] == overall["strict_format"]["n_trials"] == 4
 

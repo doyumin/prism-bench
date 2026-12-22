@@ -105,3 +105,13 @@ At the measured pace Olmo would have finished on Windows around 13:00, after the
 so all 150 run on the Mac mini instead (Metal, same GGUF file, sampling and slots; own database
 `artifacts/supp-mac.db`). Language comparisons within Olmo are unaffected; comparing Olmo with the other three
 now also mixes two machines.
+
+## Added after all runs, 2026-12-22 (exploratory, decided after seeing the results)
+
+- The operator checked, blinded to the model, the 40 complete main-run answers that the scorer left unresolved:
+  33 matched the key, 7 did not. Recorded with `prism review`.
+- The operator then suggested accepting an answer when its final line clearly gives a choice. This is a
+  "last line" score (`scripts/last_line_scores.py`): for a complete answer without a FINAL line, the last
+  line is graded after removing an answer phrase; a FINAL line inside LaTeX text (`\text{FINAL: } 47`,
+  written mostly by Swallow) is unwrapped. It agreed with all 40 human decisions.
+- It is reported next to the frozen strict score, never in its place. Truncated answers stay 0 in both.

@@ -1,4 +1,7 @@
-"""Two summary figures for the presentation, from results/ only. Usage: scripts/presentation_figures.py"""
+"""Two summary figures for the presentation, from results/ only.
+
+Usage: scripts/presentation_figures.py
+"""
 
 import csv
 import re
@@ -54,7 +57,7 @@ def main_figure():
         bars(
             ax,
             list(models),
-            {k: {l: acc[(v, l, scenario)] for l in LANGS} for k, v in models.items()},
+            {k: {lang: acc[(v, lang, scenario)] for lang in LANGS} for k, v in models.items()},
             title,
         )
     axes[0].legend(frameon=False, ncols=3, loc="upper left", bbox_to_anchor=(0, 1.0))

@@ -1,0 +1,191 @@
+[
+ {
+  "card": "00b55a988dd1",
+  "decision": "same",
+  "answer_key": "B",
+  "language": "ja",
+  "trials": 2
+ },
+ {
+  "card": "03a272fd1f54",
+  "decision": "same",
+  "answer_key": "Ben",
+  "language": "en",
+  "trials": 1
+ },
+ {
+  "card": "123de6023c8b",
+  "decision": "diff",
+  "answer_key": "A",
+  "language": "ko",
+  "trials": 2
+ },
+ {
+  "card": "1ae8827f0e82",
+  "decision": "diff",
+  "answer_key": "A",
+  "language": "ja",
+  "trials": 1
+ },
+ {
+  "card": "2763399ced40",
+  "decision": "diff",
+  "answer_key": "C",
+  "language": "ko",
+  "trials": 3
+ },
+ {
+  "card": "2b1480a8ba13",
+  "decision": "same",
+  "answer_key": "C",
+  "language": "en",
+  "trials": 1
+ },
+ {
+  "card": "2f7ba1eac16b",
+  "decision": "same",
+  "answer_key": "D",
+  "language": "en",
+  "trials": 1
+ },
+ {
+  "card": "327e0ab5dad3",
+  "decision": "same",
+  "answer_key": "B",
+  "language": "ko",
+  "trials": 1
+ },
+ {
+  "card": "556f00a83378",
+  "decision": "same",
+  "answer_key": "A",
+  "language": "ko",
+  "trials": 1
+ },
+ {
+  "card": "68483ffd840a",
+  "decision": "same",
+  "answer_key": "ベン",
+  "language": "ja",
+  "trials": 1
+ },
+ {
+  "card": "72877e7e3c91",
+  "decision": "same",
+  "answer_key": "2",
+  "language": "ko",
+  "trials": 1
+ },
+ {
+  "card": "8348fc84cd9e",
+  "decision": "same",
+  "answer_key": "A",
+  "language": "en",
+  "trials": 1
+ },
+ {
+  "card": "8aae0c236a72",
+  "decision": "same",
+  "answer_key": "A",
+  "language": "ko",
+  "trials": 3
+ },
+ {
+  "card": "94b3b18ef159",
+  "decision": "same",
+  "answer_key": "A",
+  "language": "ko",
+  "trials": 1
+ },
+ {
+  "card": "99634d9adbbd",
+  "decision": "same",
+  "answer_key": "B",
+  "language": "ko",
+  "trials": 1
+ },
+ {
+  "card": "9b08dfed4d56",
+  "decision": "same",
+  "answer_key": "B",
+  "language": "ko",
+  "trials": 3
+ },
+ {
+  "card": "aaf56dcad291",
+  "decision": "same",
+  "answer_key": "B",
+  "language": "ja",
+  "trials": 1
+ },
+ {
+  "card": "c60731db46f6",
+  "decision": "same",
+  "answer_key": "D",
+  "language": "ja",
+  "trials": 1
+ },
+ {
+  "card": "cb3bd9e142a3",
+  "decision": "diff",
+  "answer_key": "A",
+  "language": "ja",
+  "trials": 1
+ },
+ {
+  "card": "d4ee56e31b17",
+  "decision": "same",
+  "answer_key": "C",
+  "language": "en",
+  "trials": 1
+ },
+ {
+  "card": "db52784543c2",
+  "decision": "same",
+  "answer_key": "A",
+  "language": "ja",
+  "trials": 1
+ },
+ {
+  "card": "e06926234ca0",
+  "decision": "same",
+  "answer_key": "A",
+  "language": "ja",
+  "trials": 1
+ },
+ {
+  "card": "e990eda1e50c",
+  "decision": "same",
+  "answer_key": "벤",
+  "language": "ko",
+  "trials": 3
+ },
+ {
+  "card": "ec3524f95778",
+  "decision": "same",
+  "answer_key": "C",
+  "language": "en",
+  "trials": 1
+ },
+ {
+  "card": "ed52284b35ff",
+  "decision": "same",
+  "answer_key": "D",
+  "language": "ko",
+  "trials": 3
+ },
+ {
+  "card": "f04ec0ceacc4",
+  "decision": "same",
+  "answer_key": "C",
+  "language": "ko",
+  "trials": 2
+ },
+ {
+  "card": "f9aad65d8355",
+  "decision": "same",
+  "answer_key": "D",
+  "language": "ja",
+  "trials": 1
+ }
+]

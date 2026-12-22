@@ -48,5 +48,6 @@
 
 - `main/`, `supplement-windows/`, `supplement-mac/`: `prism analyze` 결과(표, 그래프, `report.html`)
 - `last-line-scores.txt`: 마지막 줄 규칙 점수와 사람 판단과의 일치
+- `review-pages/`: 탐구 중에 쓴 문항 검토 화면과 답변 확인 화면, 결정 기록
 - `responses/*.jsonl.gz`: 모든 답변과 채점, 사람 확인 결과(원본 스트림과 요청 내용은 제외)
 - 다시 만들기: `scripts/last_line_scores.py`, `scripts/export_compact.py`, `scripts/presentation_figures.py`

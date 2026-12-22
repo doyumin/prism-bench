@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prism 문항 검토 2차</title>
+<meta name="claude:search" content="Review form for 2 reasoning questions shown side by side in Korean, English and Japanese. The reviewer reads one question at a time, compares the three versions, checks the answer and marks it as fine, needs a fix or excluded, with a note. A translation review checklist with a progress grid.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141517);--ink:light-dark(#111,#f1f1ef);--soft:light-dark(#e9eaec,#26282b);--mut:light-dark(#55585e,#a9adb4);--acc:light-dark(#c63d00,#ff7a3d);--on:light-dark(#fff,#141517);--ok:light-dark(#0b6b3a,#5fd08f);--bad:light-dark(#a3122b,#ff8a9a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Apple SD Gothic Neo","Hiragino Sans","Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--soft);padding:20px max(4vw,16px)}main{padding:20px max(4vw,16px) 120px;max-width:1240px;margin:auto}
+h1{font-size:32px;line-height:1.1;margin:0 0 8px}h2{font-size:22px;margin:0;line-height:1.3}p{margin:0 0 10px;max-width:70ch}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin-top:14px}
+button{font:inherit;min-height:44px;border:1px solid var(--mut);background:var(--bg);color:var(--ink);border-radius:6px;padding:6px 12px;cursor:pointer}
+button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#grid button{padding:0;font-size:14px}#grid .flag{border:2px solid var(--acc)}#grid .ok{background:var(--ok);color:var(--on)}#grid .fix,#grid .drop{background:var(--bad);color:var(--on)}#grid [aria-current=true]{outline:3px solid var(--ink);outline-offset:1px}
+.langs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:16px 0}.langs h3{font-size:15px;color:var(--mut);margin:0 0 4px}.langs ol{list-style:none;margin:8px 0 0;padding:0}.langs li{padding:3px 8px;margin-left:-8px;border-radius:4px}.langs li.key{background:var(--soft);font-weight:700}
+@media(max-width:820px){.langs{grid-template-columns:minmax(0,1fr);gap:18px}}
+.note{background:var(--soft);padding:10px 14px;border-radius:6px}main .note{border-left:4px solid var(--acc)}main .note.soft{border-left-color:var(--mut)}mark{background:light-dark(#ffe08a,#6b5200);color:inherit;padding:0 2px;border-radius:3px}.meta{color:var(--mut);font-size:14px}
+textarea{width:100%;min-height:84px;font:inherit;padding:10px;border:1px solid var(--mut);border-radius:6px;background:var(--bg);color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.acts [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+nav{position:fixed;inset:auto 0 0 0;background:var(--soft);display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom,0px))}
+#msg{font-size:14px}
+</style></head><body>
+<header><h1>문항 검토</h1>
+<p>2차 검토 문항은 2개입니다. 새 문항과 앞서 수정을 요청하신 문항을 모았습니다. 세 언어가 <b>같은 조건과 같은 뜻</b>인지, 문장이 자연스러운지, 정답이 하나뿐인지 봐 주세요. 노란색으로 칠한 부분을 중심으로 보시면 됩니다. 테두리가 주황색인 번호는 특히 확인이 필요한 문항입니다. 문항과 확인할 점은 모두 AI가 썼으니, 표시가 없는 곳도 이상하면 골라 주세요.</p>
+<div id="grid" aria-label="문항 목록"></div></header>
+<main><h2 id="title"></h2><p class="meta" id="meta"></p><p class="note" id="flag" hidden></p>
+<div class="langs" id="langs"></div>
+<p><b>정답:</b> <span id="ans"></span></p>
+<label for="memo">메모 (고칠 점이나 제외 이유)</label><textarea id="memo"></textarea>
+<div class="acts" id="acts"><button id="b-ok" data-v="ok">세 언어 모두 좋음</button><button id="b-fix" data-v="fix">수정 필요</button><button id="b-drop" data-v="drop">제외</button></div></main>
+<nav><button id="prev">이전</button><span id="msg" role="status">불러오는 중</span><button id="next">다음</button></nav>
+<script>{
+const I=[{"id": "linguistic-main-0011", "c": "linguistic", "d": "hard", "o": "ko", "p": {"ko": "어젯밤 아리, 벤, 캠, 댄 사이에는 다음 전화만 오갔고, 다른 전화는 없었다. 아리가 벤에게 걸었고, 아리가 캠에게 걸었고, 벤이 캠에게 걸었고, 캠이 벤에게 걸었고, 캠이 아리에게 걸었고, 댄이 캠에게 걸었다. 네 사람 사이에 오간 전화만 놓고 볼 때, 다음 여섯 문장 중 참인 것은 모두 몇 개인가? (1) 아리만 벤에게 전화를 걸었다. (2) 아리는 벤에게만 전화를 걸었다. (3) 댄만 캠에게 전화를 걸었다. (4) 댄은 캠에게만 전화를 걸었다. (5) 벤은 캠에게만 전화를 걸었다. (6) 캠만 아리에게 전화를 걸었다.", "en": "Last night, only these phone calls were made among Ari, Ben, Cam and Dan: Ari called Ben, Ari called Cam, Ben called Cam, Cam called Ben, Cam called Ari, and Dan called Cam. Considering only calls between these four people, how many of the following six sentences are true? (1) Only Ari called Ben. (2) Ari called only Ben. (3) Only Dan called Cam. (4) Dan called only Cam. (5) Ben called only Cam. (6) Only Cam called Ari.", "ja": "昨夜、アリ、ベン、キャム、ダンの間では次の電話だけがかけられ、ほかの電話はなかった。アリがベンにかけた、アリがキャムにかけた、ベンがキャムにかけた、キャムがベンにかけた、キャムがアリにかけた、ダンがキャムにかけた。この4人の間で交わされた電話だけを考えると、次の6つの文のうち、正しいものはいくつあるか。(1) アリだけがベンに電話をかけた。(2) アリはベンにだけ電話をかけた。(3) ダンだけがキャムに電話をかけた。(4) ダンはキャムにだけ電話をかけた。(5) ベンはキャムにだけ電話をかけた。(6) キャムだけがアリに電話をかけた。"}, "ch": null, "a": "3", "n": "고친 문항입니다. 보기에 나온 문장도 네 사람 사이에 오간 전화만 놓고 판단하도록 적었습니다.", "lv": "look", "k": {"ko": "네 사람 사이에 오간 전화만 놓고 볼 때", "en": "Considering only calls between these four people", "ja": "この4人の間で交わされた電話だけを考えると"}, "h": "b737e0109c05"}, {"id": "math-main-0011", "c": "math", "d": "hard", "o": "und", "p": {"ko": "다음 조건을 모두 만족하는 세 자리 양의 정수는 모두 몇 개인가? 각 자리의 숫자는 서로 다르고, 0인 숫자는 없고, 세 숫자의 합은 12이며, 이 수는 짝수이다.", "en": "How many positive three-digit integers satisfy all of these conditions? The three digits are all different, none of the digits is 0, the three digits add up to 12, and the number is even.", "ja": "次の条件をすべて満たす3桁の正の整数は全部で何個あるか。各位の数字はどれも異なり、0である数字はなく、3つの数字の和は12で、その整数は偶数である。"}, "ch": null, "a": "18", "n": "고친 문항입니다. 세 자리 양의 정수만 센다고 분명히 적었습니다.", "lv": "look", "k": {"ko": "세 자리 양의 정수", "en": "positive three-digit integers", "ja": "3桁の正の整数"}, "h": "f276b1f0ce42"}],$=i=>document.getElementById(i),C={math:"수학",logic:"논리",linguistic:"언어·맥락",spatial:"공간",commonsense:"상식"},D={easy:"쉬움",medium:"보통",hard:"어려움"},L={ko:"한국어",en:"English",ja:"日本語",und:"언어 중립"},V={ok:"좋음",fix:"수정 필요",drop:"제외"};
+let R={},drafts={},cur=0,db=null,ready=false,chain=Promise.resolve();
+const el=(t,x,c)=>{const e=document.createElement(t);e.textContent=x;if(c)e.className=c;return e};
+const hl=(e,t,k)=>{const n=k?t.indexOf(k):-1;if(n<0)e.append(t);else e.append(t.slice(0,n),el("mark",k),t.slice(n+k.length));return e};
+const todo=i=>{for(let n=1;n<=I.length;n++){const j=(i+n)%I.length;if(!val(j))return j}return Math.min(i+1,I.length-1)};
+const val=i=>{const r=R[I[i].id];return r&&r.hash===I[i].h?r:null};
+function grid(){I.forEach((q,i)=>{const b=$("g"+i),r=val(i);b.className=(q.lv!=="ok"?"flag ":"")+(r?r.decision:"");b.setAttribute("aria-current",i===cur);b.setAttribute("aria-label",`${i+1}번 ${r?V[r.decision]:"검토 전"}`)});if(ready)$("msg").textContent=`${I.filter((_,i)=>val(i)).length} / ${I.length} 저장됨`}
+function show(i){cur=i;const q=I[i],r=val(i);$("title").textContent=`${i+1}. ${C[q.c]}`;$("meta").textContent=`난이도 ${D[q.d]} · 처음 쓴 언어 ${L[q.o]} · ${q.id}`;$("flag").hidden=!q.n;$("flag").textContent=q.n||"";$("flag").classList.toggle("soft",q.lv==="ok");
+$("langs").replaceChildren(...["ko","en","ja"].map(l=>{const s=document.createElement("section");s.lang=l;s.append(el("h3",L[l]),hl(el("p",""),q.p[l],q.k?.[l]));if(q.ch){const o=document.createElement("ol");for(const[k,t]of Object.entries(q.ch[l]))o.append(hl(el("li","",k===q.a?"key":""),`${k}. ${t}`,q.k?.[l]));s.append(o)}return s}));
+$("ans").textContent=q.a;$("memo").value=drafts[q.id]??r?.note??"";for(const b of $("acts").children)b.setAttribute("aria-pressed",r?.decision===b.dataset.v);$("prev").disabled=i===0;$("next").disabled=i===I.length-1;grid()}
+$("grid").append(...I.map((q,i)=>{const b=el("button",i+1);b.id="g"+i;b.onclick=()=>show(i);return b}));
+$("prev").onclick=()=>{show(cur-1);scrollTo(0,$("title").offsetTop-10)};$("next").onclick=()=>{show(cur+1);scrollTo(0,$("title").offsetTop-10)};
+$("memo").oninput=()=>{drafts[I[cur].id]=$("memo").value};
+$("acts").onclick=e=>{const v=e.target.dataset?.v;if(!v)return;if(!db||!ready){$("msg").textContent="아직 저장할 수 없습니다. 잠시 뒤 다시 눌러 주세요.";return}
+const i=cur,q=I[i],note=$("memo").value.trim();if(v!=="ok"&&!note){$("msg").textContent="무엇이 문제인지 메모를 적어 주세요.";$("memo").focus();return}
+const row={decision:v,note,hash:q.h,at:new Date().toISOString()};$("msg").textContent="저장 중";
+chain=chain.then(()=>db.doc("reviews/"+q.id).set(row)).then(()=>{R[q.id]=row;if((drafts[q.id]??"").trim()===note)delete drafts[q.id];if(cur===i&&i!==todo(i)){show(todo(i));scrollTo(0,$("title").offsetTop-10)}else show(cur)}).catch(()=>{$("msg").textContent="저장하지 못했습니다. 다시 눌러 주세요."})};
+addEventListener("claude:export",e=>e.detail.setRows("#grid",I.map((q,i)=>({문항:q.id,한국어:q.p.ko,English:q.p.en,日本語:q.p.ja,정답:q.a,판정:val(i)?V[val(i).decision]:"검토 전",메모:val(i)?.note||""}))));
+const start=d=>{drafts=d.drafts||{};show(Math.min(d.cur||0,I.length-1))};
+window.claude?.hot?.snapshot(()=>({drafts,cur}));window.claude?.hot?.ready?window.claude.hot.ready(start):start({});
+const timer=setTimeout(()=>{if(!ready)$("msg").textContent="저장소에 연결하지 못했습니다. 로그인했는지 확인해 주세요."},10000);
+(async()=>{db=window.claude?.use?await window.claude.use("db"):null;if(!db){$("msg").textContent="이 화면에서는 저장할 수 없습니다.";return}
+db.collection("reviews").limit(200).onSnapshot(s=>{const first=!ready&&!s.metadata?.fromCache;if(first){ready=true;clearTimeout(timer)}R={};s.docs.forEach(d=>{R[d.id]=d.data()});if(first&&cur===0&&val(0)){show(todo(0));return}if(document.activeElement===$("memo"))grid();else show(cur)},()=>{$("msg").textContent="저장소를 읽지 못했습니다."})})();
+}</script></body></html>
